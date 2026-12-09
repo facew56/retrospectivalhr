@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Retrospectiva 2026 — LHR Advogados">
 <meta property="og:description" content="Um ano de conquistas que atravessam fronteiras. Obrigado por fazer parte da nossa história.">
-<meta property="og:image" content="/og.jpg">
+<meta property="og:image" content="https://retrospectivalhr.vercel.app/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@ em{font-style:italic;color:var(--gold)}
 
 <style>
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
-.hbg{position:absolute;inset:-6% 0;background:url(img/skyline.jpg) center 70%/cover;will-change:transform}
+.hbg{position:absolute;inset:-6% 0;background:url(skyline.jpg) center 70%/cover;will-change:transform}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,13,24,.75) 0%,rgba(5,13,24,.35) 40%,rgba(5,13,24,.95) 88%,var(--bg) 100%),radial-gradient(ellipse at 20% 30%,rgba(0,60,104,.55),transparent 60%)}
 .hc{position:relative;z-index:2;padding-bottom:clamp(30px,5vh,60px)}
 .hero h1{font-size:clamp(46px,7.6vw,124px);margin:26px 0 0;max-width:12ch}
@@ -221,7 +221,7 @@ em{font-style:italic;color:var(--gold)}
 .vid .sh{margin-bottom:50px}
 .vb{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;background:#000;box-shadow:0 0 0 1px var(--line)}
 .vb video{width:100%;height:100%;display:block;object-fit:cover}
-.vp{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:url(img/bokeh.jpg) center/cover;color:var(--ink);transition:opacity .8s var(--e)}
+.vp{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:url(bokeh.jpg) center/cover;color:var(--ink);transition:opacity .8s var(--e)}
 .vp::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,13,24,.2),rgba(5,13,24,.75))}
 .vp.off{opacity:0;pointer-events:none}
 .pb{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%)}
@@ -260,7 +260,7 @@ em{font-style:italic;color:var(--gold)}
 #fin.on{visibility:visible}
 .cu{position:fixed;inset:0;z-index:3;display:grid;grid-template-rows:1fr 1fr;pointer-events:none}
 .cu i{background:var(--gold);transform:scaleY(0)}.cu i:first-child{transform-origin:top}.cu i:last-child{transform-origin:bottom}
-.fbg{position:absolute;inset:0;background:url(img/bokeh.jpg) center/cover;opacity:.28}
+.fbg{position:absolute;inset:0;background:url(bokeh.jpg) center/cover;opacity:.28}
 .fbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent,var(--bg) 75%)}
 .fw{position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px max(5vw,20px) 50px;gap:20px}
 .yr{display:flex;font:300 clamp(96px,15vw,230px)/.9 var(--serif);letter-spacing:-.04em;color:var(--ink)}
@@ -288,9 +288,9 @@ em{font-style:italic;color:var(--gold)}
   </div>
 </section>
 
-<script src="/vendor/gsap.min.js"></script>
-<script src="/vendor/ScrollTrigger.min.js"></script>
-<script src="/vendor/lenis.min.js"></script>
+<script src="/gsap.min.js"></script>
+<script src="/ScrollTrigger.min.js"></script>
+<script src="/lenis.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -313,12 +313,12 @@ const evs=[['01','Janeiro','Estratégia 2026','Planejamento e metas definidas pa
 ['09','Setembro','Fórum LHR','Primeiro encontro com executivos e parceiros para debater os rumos do Direito empresarial.','boardroom'],
 ['10','Outubro','Reconhecimento','O escritório foi destacado pela excelência no atendimento jurídico corporativo.','columns'],
 ['12','Dezembro','Celebrar juntos','Encerramos o ano reunidos, agradecendo a cada cliente e parceiro que fez parte dessa trajetória.','bokeh']];
-$('#trk').innerHTML=evs.map(([n,m,t,p,img])=>`<article class="pn2"><div class="pi"><div style="background-image:url(img/${img}.jpg)"></div></div><div class="pt2"><div class="n">${n}</div><div class="mm">${m} · 2026</div><h3>${t}</h3><p>${p}</p></div></article>`).join('');
+$('#trk').innerHTML=evs.map(([n,m,t,p,img])=>`<article class="pn2"><div class="pi"><div style="background-image:url(${img}.jpg)"></div></div><div class="pt2"><div class="n">${n}</div><div class="mm">${m} · 2026</div><h3>${t}</h3><p>${p}</p></div></article>`).join('');
 const areas=['Societário','Tributário','M&A','Compliance','Contratos Internacionais','Trabalhista Empresarial','Proteção de Dados','Contencioso Estratégico'];
 const row=a=>a.map(x=>`<span>${x}<i>✦</i></span>`).join('');
 $('#mq1').innerHTML=row(areas)+row(areas);$('#mq2').innerHTML=row([...areas].reverse())+row([...areas].reverse());
 const gal=[['g1','skyline','A nova sede'],['g2','boardroom','Fórum LHR · Setembro'],['g3','columns','Reconhecimento'],['g4','glass','Desk internacional'],['g5','bokeh','Confraternização · Dezembro']];
-$('#gr').innerHTML=gal.map(([c,i,t])=>`<figure class="gi ${c}" style="margin:0"><div style="background-image:url(img/${i}.jpg)"></div><figcaption>${t}</figcaption></figure>`).join('');
+$('#gr').innerHTML=gal.map(([c,i,t])=>`<figure class="gi ${c}" style="margin:0"><div style="background-image:url(${i}.jpg)"></div><figcaption>${t}</figcaption></figure>`).join('');
 
 /* divide títulos em palavras para revelar */
 $$('[data-split]').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const s=document.createElement('span');s.className='w';s.innerHTML='<i></i>';s.firstChild.textContent=t;f.append(s)});c.replaceWith(f)}else walk(c)})};walk(el)});
